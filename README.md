@@ -1,45 +1,40 @@
 # Traffic Sign Recognition
 
-A deep learning system that classifies traffic signs from images — the kind of perception component used in self-driving cars and driver-assistance systems. Built with a convolutional neural network (CNN) trained on the German Traffic Sign Recognition Benchmark.
+This was a grad school project where I built a system that looks at a photo of a traffic sign and tells you which sign it is. It's the same basic idea behind the perception stack in self-driving cars and driver-assistance features — the car "sees" a sign and reacts to it.
 
-## Results
+I trained a convolutional neural network on the German Traffic Sign Recognition Benchmark, which has around 50,000 images across 43 different sign types. The model ended up at about **97% accuracy** on the test set, which honestly surprised me a bit for a first serious CNN project.
 
-- **97% classification accuracy** on the test set
-- **43 sign classes**, trained on ~50,000 images
-- Flask web app: upload a sign image and get the prediction, with the sign's meaning **spoken aloud** (gTTS) and **translatable** into other languages
+## What it does
 
-## How it works
+- Upload a traffic sign image and get the predicted sign back
+- It also reads the meaning of the sign out loud (using gTTS), which was my favourite part to build — the idea was that a driver-assistance system could announce signs instead of just showing them
+- The meaning can be translated into other languages
 
-1. Images are preprocessed with OpenCV (resizing, normalization) and fed to a CNN built with TensorFlow/Keras.
-2. The trained model (`modelCNN.h5`) predicts one of the 43 classes.
-3. `web.py` serves a Flask interface that displays the prediction, plays the sign's meaning as audio, and can translate it.
+## How it's put together
 
-## Tech stack
+`CNN.ipynb` is where the model was built and trained. The images get cleaned up with OpenCV first (resizing, normalising), then go through the CNN, which is built with TensorFlow/Keras. The trained weights are saved in `modelCNN.h5`.
 
-Python · TensorFlow / Keras · OpenCV · NumPy · Pandas · scikit-learn · Flask · gTTS
+`web.py` is a small Flask app that wraps the model so you can try it from a browser instead of a notebook. `Train/` and `Test/` hold the dataset splits, and the slides from our final presentation are in `traffic_sign_recognition.pptx` if you're curious.
 
-## Repository contents
+## Running it
 
-- `CNN.ipynb` — model development and training notebook
-- `web.py` — Flask web application
-- `modelCNN.h5` — trained model weights
-- `Train/` / `Test/` — dataset splits, with `Test.csv` labels
-- `traffic_sign_recognition.pptx` — project presentation
-
-## Run it locally
+You'll want an environment with TensorFlow and Keras installed — I used Anaconda for this.
 
 ```bash
-# Create an environment with TensorFlow and Keras (Anaconda recommended)
 pip install tensorflow keras opencv-python flask gTTS playsound
 python web.py
 ```
 
-Then open the local Flask page and upload a traffic sign image to see the classification, audio, and translation.
+Then open the page Flask serves and upload a sign image.
 
 ## Demo
 
-Project walkthrough recording: https://umsystem.zoom.us/rec/share/Dm7D4DMLD71JuqbcVz82o04pHMdeRmZ1AfqtGDEKZmHR073G86qXnGzIRK0e-m6O.VkU8RiO_MPM_1UB5
+We recorded a walkthrough for the class presentation: https://umsystem.zoom.us/rec/share/Dm7D4DMLD71JuqbcVz82o04pHMdeRmZ1AfqtGDEKZmHR073G86qXnGzIRK0e-m6O.VkU8RiO_MPM_1UB5
+
+## What's next
+
+If I pick this up again, I'd like to run it over video instead of single images, so it can track signs as they pass by rather than classifying one photo at a time.
 
 ---
 
-*Built by Abhishek Narahari Reddy — Full Stack Engineer (Java / Spring Boot / React) at CME Group. [LinkedIn](https://www.linkedin.com/in/abhishekr998/)*
+I'm Abhishek — a full stack engineer at CME Group in Chicago, mostly working in Java, Spring Boot and React these days. More about me on [LinkedIn](https://www.linkedin.com/in/abhishekr998/).
